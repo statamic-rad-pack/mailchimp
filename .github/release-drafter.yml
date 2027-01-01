@@ -18,7 +18,7 @@ categories:
       - 'sync'
   - title: '🧰 Maintenance'
     label: 'chore'
-change-template: '- $TITLE [@$AUTHOR](https://github.com/$AUTHOR) (#$NUMBER)'
+change-template: '- $CHANGE_TITLE [@$CHANGE_AUTHOR](https://github.com/$CHANGE_AUTHOR) ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 version-resolver:
   major:

@@ -1,20 +1,20 @@
 name: Release Drafter
 
 on:
-  pull_request_target:
-    types: [closed]
-permissions:
-  contents: write
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-drafter
+  cancel-in-progress: false
+
+permissions: {}
 
 jobs:
   update_release_draft:
-    if: github.event.pull_request.merged == true
     permissions:
-      # write permission is required to create a github release
-      contents: write
-      # write permission is required for autolabeler
-      # otherwise, read permission is required at least
-      pull-requests: write
+      contents: write # Create and update the draft release
+      pull-requests: read # Read the merged pull requests
     runs-on: ubuntu-latest
     steps:
       - uses: release-drafter/release-drafter@v8.1.0
