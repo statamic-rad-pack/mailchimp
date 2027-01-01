@@ -48,7 +48,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Update Changelog
-        uses: stefanzweifel/changelog-updater-action@v1.13.3
+        uses: stefanzweifel/changelog-updater-action@v1.13.4
         with:
           latest-version: ${{ env.TAG }}
           release-notes: ${{ steps.draft.outputs.body }}
@@ -62,14 +62,14 @@ jobs:
           git push origin "HEAD:$BRANCH"
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: 8.4
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
           tools: composer:v2
 
       - name: Use Node.js 20.19.0
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20.19.0
           package-manager-cache: false
